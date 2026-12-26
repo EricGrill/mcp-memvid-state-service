@@ -22,14 +22,22 @@ An MCP (Model Context Protocol) server wrapping [memvid](https://memvid.com) - a
 
 ## 🚀 Quick Start
 
-**1. Add to Claude Code:**
+**1. Build from source** (the package is not published on npm):
+
+```bash
+git clone https://github.com/EricGrill/mcp-memvid-state-service.git
+cd mcp-memvid-state-service
+npm install && npm run build
+```
+
+**2. Add to Claude Code:**
 
 ```json
 {
   "mcpServers": {
     "memvid": {
-      "command": "npx",
-      "args": ["mcp-memvid"],
+      "command": "node",
+      "args": ["/path/to/mcp-memvid-state-service/dist/index.js"],
       "env": {
         "OLLAMA_HOST": "http://localhost:11434"
       }
@@ -38,12 +46,9 @@ An MCP (Model Context Protocol) server wrapping [memvid](https://memvid.com) - a
 }
 ```
 
-**2. Or install and run manually:**
+**Or run it manually:**
 
 ```bash
-git clone https://github.com/EricGrill/mcp-memvid-state-service.git
-cd mcp-memvid-state-service
-npm install && npm run build
 node dist/index.js
 ```
 
